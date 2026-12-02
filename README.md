@@ -1,4 +1,13 @@
-# CleanRideWash — Sistem Manajemen Car Wash & Auto Detailing
+<p align="center">
+  <img src="assets/banner.svg" alt="CleanRideWash — Sistem Manajemen Car Wash & Auto Detailing" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17+"/>
+  <img src="https://img.shields.io/badge/UI-Java%20Swing-2563EB?style=for-the-badge" alt="Java Swing"/>
+  <img src="https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-00758F?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
+  <img src="https://img.shields.io/badge/Course-SYS61516%20(PBO)-0F766E?style=for-the-badge" alt="SYS61516"/>
+</p>
 
 > **UAS Pemrograman Berorientasi Objek (`SYS61516`)**  
 > Program Studi S1 Sistem Informasi · Fakultas Ilmu Komputer · Universitas Singaperbangsa Karawang (UNSIKA)  
@@ -6,73 +15,63 @@
 
 ---
 
-## Identitas Tim
+## Identitas Kelompok
 
-| Nama Lengkap | NIM | Kelas | Kelompok |
+| Nama | NIM | Kelas | Kelompok |
 | --- | --- | --- | --- |
 | **Muhammad Fatih Labib** | `2510631250071` | 3B | 01 |
 | **Asfa Zikry Al Fathir** | `2510631250026` | 3B | 01 |
 
 ---
 
-## Ringkasan Aplikasi
+## Deskripsi Singkat Aplikasi
 
-**CleanRideWash** adalah aplikasi desktop berbasis **Java Swing** dan **MySQL/MariaDB (via JDBC)** yang dirancang untuk membantu operasional harian usaha *car wash* dan *auto detailing*.
+**CleanRideWash** adalah aplikasi desktop (**Java Swing + MySQL/MariaDB via JDBC**) untuk mengelola operasional harian usaha *car wash* dan *auto detailing*:
 
-### Fitur Utama
-- **Antrean Otomatis & Estimasi Selesai:** Mengatur antrean kendaraan beserta estimasi waktu pengerjaan dan pembaruan status (*Menunggu*, *Sedang Dicuci*, *Selesai*).
-- **Manajemen Paket Layanan:** Mendukung layanan *Reguler*, *Hydraulic*, dan *Nano Coating* dengan perhitungan harga serta durasi yang disesuaikan.
-- **Penugasan Washer:** Menugaskan *washer* sesuai spesialisasi layanan dan ketersediaan.
-- **Riwayat Pelanggan & Pencarian:** Mencatat riwayat transaksi serta mendukung pencarian berdasarkan nama pelanggan, nomor plat, atau nomor HP.
-- **Autentikasi Berbasis Peran (`ADMIN` / `KASIR`):** Pengaturan hak akses login dengan batas maksimal 3 kali percobaan password yang salah sebelum aplikasi tertutup otomatis.
-- **Cetak Struk & Laporan Keuangan:** Menampilkan struk transaksi serta rekap laporan keuangan harian, bulanan, dan tahunan.
+- **Antrean Otomatis & Estimasi Selesai:** Mengatur antrean kendaraan, estimasi durasi selesai, dan status pengerjaan.
+- **Paket Layanan:** Mendukung layanan *Reguler*, *Hydraulic*, dan *Nano Coating*.
+- **Penugasan Washer:** Menyesuaikan *washer* dengan spesialisasi dan ketersediaan.
+- **Riwayat Pelanggan:** Pencatatan transaksi dan pencarian cepat berdasarkan nama, plat nomor, atau nomor HP.
+- **Autentikasi Berperan (`ADMIN` / `KASIR`):** Pembatasan akses menu; salah password **3 kali** akan menutup aplikasi.
+- **Cetak Struk & Laporan Keuangan:** Menampilkan struk transaksi serta rekap keuangan harian, bulanan, dan tahunan.
 
 ---
 
-## Arsitektur & Penerapan PBO
+## Penerapan 4 Pilar PBO
 
-### 4 Pilar Pemrograman Berorientasi Objek
-
-| Pilar PBO | Implementasi pada Kode |
+| Pilar | Contoh pada Kode |
 | --- | --- |
-| **Encapsulation** | Atribut pada kelas `model` dideklarasikan `private`/`protected` dan diakses melalui *getter/setter*; kredensial disimpan dalam bentuk *hash* melalui `PasswordUtil`. |
-| **Inheritance** | `CuciReguler`, `CuciHydraulic`, dan `NanoCoating` mewarisi `PaketCuci`; `Pemasukan` dan `Pengeluaran` mewarisi `ArusKas`; lima panel GUI mewarisi `PanelData`. |
-| **Polymorphism** | Metode `hitungHarga()` dan `hitungDurasi()` diimplementasikan spesifik per jenis paket; `LaporanKeuangan` mengakumulasi `getNilaiBersih()` pada `ArusKas` secara polimorfik. |
-| **Abstraction** | `PaketCuci`, `ArusKas`, dan `PanelData` dirancang sebagai kelas abstrak (`abstract class`) untuk menyeragamkan kontrak perilaku dan struktur. |
+| **Encapsulation** | Atribut kelas `model` bersifat `private`/`protected` dan diakses lewat *getter*; password disimpan sebagai *hash* (`PasswordUtil`). |
+| **Inheritance** | `CuciReguler`, `CuciHydraulic`, `NanoCoating` extends `PaketCuci`; `Pemasukan`, `Pengeluaran` extends `ArusKas`; 5 panel GUI extends `PanelData`. |
+| **Polymorphism** | `hitungHarga()` / `hitungDurasi()` pada tiap jenis paket; `getNilaiBersih()` pada `ArusKas` dijumlahkan `LaporanKeuangan` tanpa memeriksa jenisnya. |
+| **Abstraction** | `PaketCuci`, `ArusKas`, dan `PanelData` adalah kelas abstrak. |
 
-### Operasi CRUD (`JDBC` & `PreparedStatement`)
+## Operasi CRUD (`JDBC`, `PreparedStatement`)
 
-| Operasi | Cakupan pada Aplikasi |
+| Operasi | Contoh |
 | --- | --- |
-| **Create** | Menambah data antrean, paket layanan, *washer*, dan catatan keuangan melalui form GUI. |
-| **Read** | Menampilkan data pada `JTable`, mencari riwayat pelanggan (nama, plat, no. HP), serta memfilter laporan berdasarkan periode. |
-| **Update** | Mengubah data paket, *washer*, atau catatan keuangan, serta memperbarui status proses antrean (*mulai cuci* dan *selesai*). |
-| **Delete** | Menghapus data antrean, paket, *washer*, atau catatan pengeluaran langsung dari antarmuka GUI. |
+| **Create** | Tambah antrean, paket, *washer*, catatan keuangan dari form GUI. |
+| **Read** | Data tampil di `JTable`; pencarian riwayat (nama / plat / no. HP) dan filter periode laporan. |
+| **Update** | Ubah paket, *washer*, catatan keuangan; mulai cuci dan selesai pada antrean. |
+| **Delete** | Hapus antrean, paket, *washer*, catatan pengeluaran lewat tombol di GUI. |
 
 ---
 
-## Prasyarat Sistem
+## Kebutuhan Sistem
 
-- **Java Development Kit (JDK):** Versi **17 atau lebih baru** (file `.jar` dikompilasi untuk Java 17).
-- **Database Server:** **MySQL 8** atau **MariaDB 10.4+** (contoh: XAMPP), berjalan pada port `3306` secara *default*.
-- **JDBC Driver:** **MySQL Connector/J** (`mysql-connector-j-x.x.x.jar`) yang ditempatkan di direktori `release/lib/` (lihat panduan di `release/lib/README.txt`).
+- **JDK 17 atau lebih baru** (`.jar` dikompilasi untuk Java 17)
+- **DBMS:** **MySQL 8 / MariaDB 10.4+** (mis. dari XAMPP), port `3306`
+- **MySQL Connector/J** (`mysql-connector-j-x.x.x.jar`) — letakkan di `release/lib/` (lihat `release/lib/README.txt`)
 
 ---
 
-## Panduan Instalasi & Menjalankan
+## Langkah Menjalankan Program
 
-### 1. Persiapan Database
-1. Jalankan layanan **MySQL** (misalnya melalui XAMPP).
-2. Buka **phpMyAdmin**, pilih tab **Import**, arahkan ke file `database/db_carwash.sql`, lalu klik **Import**.
-   - Skrip ini akan membuat ulang database `db_carwash` beserta struktur tabel dan data awal (paket, *washer*, akun pengguna, serta contoh transaksi dan keuangan).
-   - Jika sudah memiliki data lama dan hanya perlu menambahkan tabel login/keuangan, impor `database/migrasi_login_keuangan.sql`.
-
-### 2. Persiapan Driver JDBC
-- Unduh **MySQL Connector/J** lalu salin berkas `.jar`-nya ke dalam folder `release/lib/`.
-
-### 3. Menjalankan Aplikasi (File `.jar`)
-Masuk ke folder `release` lalu jalankan perintah berikut:
-
-```bash
-cd release
-java -jar CleanRideWash.jar
+1. **Siapkan database.** Nyalakan MySQL (XAMPP), buka phpMyAdmin → tab **Import** → pilih `database/db_carwash.sql` → **Import**.  
+   Skrip ini membuat ulang database `db_carwash` beserta struktur tabel dan data awal (paket, *washer*, akun, contoh transaksi & keuangan).  
+   Bila sudah punya data lama dan hanya perlu tabel login/keuangan, import `database/migrasi_login_keuangan.sql`.
+2. **Siapkan driver.** Unduh MySQL Connector/J dan salin file `.jar`-nya ke folder `release/lib/`.
+3. **Jalankan aplikasi.**
+   ```bash
+   cd release
+   java -jar CleanRideWash.jar
