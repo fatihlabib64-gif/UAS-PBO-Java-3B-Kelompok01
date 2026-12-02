@@ -1,12 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
       <stop offset="100%" stop-color="#0f766e" />
     </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1.2 0" to="1.2 0" dur="3.2s" repeatCount="indefinite" />
+    </linearGradient>
   </defs>
-  <rect width="900" height="200" rx="14" fill="url(#bg)" />
-  <text x="50" y="92" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700">CleanRideWash</text>
-  <text x="50" y="130" fill="#99f6e4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Sistem Manajemen Car Wash &amp; Auto Detailing</text>
-  <text x="50" y="162" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="14">Java Swing · MySQL/MariaDB JDBC · UAS PBO (SYS61516) — Kelas 3B Kelompok 01</text>
+
+  <rect width="900" height="220" rx="16" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="900" height="220" rx="16" fill="url(#shine)" opacity="0.25" />
+
+  <circle cx="740" cy="170" r="8" fill="#7dd3fc" opacity="0.5">
+    <animate attributeName="cy" values="185;45" dur="3.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.6;0" dur="3.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="785" cy="190" r="13" fill="#bae6fd" opacity="0.4">
+    <animate attributeName="cy" values="200;30" dur="4.6s" begin="0.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.5;0" dur="4.6s" begin="0.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="825" cy="175" r="6" fill="#38bdf8" opacity="0.55">
+    <animate attributeName="cy" values="180;55" dur="2.9s" begin="1.4s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.7;0" dur="2.9s" begin="1.4s" repeatCount="indefinite" />
+  </circle>
+
+  <g transform="translate(65, 68)">
+    <rect x="0" y="34" width="110" height="30" rx="10" fill="#38bdf8" />
+    <path d="M18 34 L32 10 L76 10 L92 34 Z" fill="#0284c7" />
+    <circle cx="28" cy="66" r="12" fill="#0f172a" stroke="#e2e8f0" stroke-width="4" />
+    <circle cx="82" cy="66" r="12" fill="#0f172a" stroke="#e2e8f0" stroke-width="4" />
+    <polygon points="104,6 107,14 115,17 107,20 104,28 101,20 93,17 101,14" fill="#fef08a">
+      <animateTransform attributeName="transform" type="scale" values="0.7;1.25;0.7" dur="1.8s" additive="sum" repeatCount="indefinite" />
+    </polygon>
+  </g>
+
+  <text x="205" y="98" fill="#f8fafc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="0.5">CleanRideWash</text>
+  <text x="207" y="132" fill="#99f6e4" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="500">Sistem Manajemen Car Wash &amp; Auto Detailing</text>
+  <text x="207" y="162" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Java Swing · MySQL/MariaDB JDBC · UAS PBO (SYS61516) — Kelas 3B Kelompok 01</text>
 </svg>
