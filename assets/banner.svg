@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1.2 0" to="1.2 0" dur="3.2s" repeatCount="indefinite" />
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="220" rx="16" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="900" height="220" rx="16" fill="url(#shine)" opacity="0.25" />
+
+  <circle cx="740" cy="170" r="8" fill="#7dd3fc" opacity="0.5">
+    <animate attributeName="cy" values="185;45" dur="3.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.6;0" dur="3.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="785" cy="190" r="13" fill="#bae6fd" opacity="0.4">
+    <animate attributeName="cy" values="200;30" dur="4.6s" begin="0.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.5;0" dur="4.6s" begin="0.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="825" cy="175" r="6" fill="#38bdf8" opacity="0.55">
+    <animate attributeName="cy" values="180;55" dur="2.9s" begin="1.4s" repeatCount="indefinite" />
+    
