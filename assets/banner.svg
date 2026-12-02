@@ -1,5 +1,12 @@
-<p align="center">
-  <img src="docs/diagram_package.png" alt="Diagram Package CleanRideWash" width="85%"/>
-</p><p align="center">
-  <img src="docs/diagram_package.png" alt="Diagram Package CleanRideWash" width="85%"/>
-</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="200" rx="14" fill="url(#bg)" />
+  <text x="50" y="92" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700">CleanRideWash</text>
+  <text x="50" y="130" fill="#99f6e4" font-family="Segoe UI, Arial, sans-serif" font-size="18">Sistem Manajemen Car Wash &amp; Auto Detailing</text>
+  <text x="50" y="162" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="14">Java Swing · MySQL/MariaDB JDBC · UAS PBO (SYS61516) — Kelas 3B Kelompok 01</text>
+</svg>
