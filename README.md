@@ -11,7 +11,7 @@
 
 > **UAS Pemrograman Berorientasi Objek (`SYS61516`)**  
 > Program Studi S1 Sistem Informasi · Fakultas Ilmu Komputer · Universitas Singaperbangsa Karawang (UNSIKA)  
-> Semester Gasal TA 2026/2027 · Dosen Pengampu: **Taufik Ridwan**
+> Semester Gasal TA 2026/2027 · Dosen Pengampu: **Bapak Taufik Ridwan**
 
 ---
 
